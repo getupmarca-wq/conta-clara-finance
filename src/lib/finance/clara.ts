@@ -1,6 +1,6 @@
 // Deterministic local intent engine. No external AI. Shape is tool-like so an MCP layer can reuse it later.
-import { getAccounts, getTransactions } from "./data";
-import { accountName, byCategory, expenses, fmt, fmtDate, monthTotals, period, summary } from "./calc";
+import { getAccounts, getTransactions, getTransactionsForMonth, type Category } from "./data";
+import { accountName, byCategory, expenses, fmt, fmtDate, period, round, summary } from "./calc";
 
 export interface ClaraReply {
   text: string;
@@ -9,9 +9,38 @@ export interface ClaraReply {
   note?: string;
 }
 export type Intent =
-  | "saldo" | "contas" | "gasto_mes" | "maiores" | "categoria" | "ultimas" | "padroes" | "negativo" | "desconhecido";
+  | "saldo" | "contas" | "gasto_mes" | "gasto_categoria" | "maiores" | "categoria" | "ultimas" | "padroes" | "negativo" | "desconhecido";
 
 const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9 ]/g, " ");
+
+const CATEGORY_ALIASES: Array<[Category, RegExp]> = [
+  ["Supermercado", /supermercado|mercado/],
+  ["Restaurantes", /restaurantes?|alimentacao|comer fora/],
+  ["Moradia", /moradia|aluguel|energia/],
+  ["Transporte", /transporte|uber|metro|combustivel|gasolina/],
+  ["Assinaturas", /assinaturas?|streaming/],
+  ["Farmácia", /farmacia|drogaria|medicamentos?/],
+];
+
+const MONTHS = [
+  "janeiro", "fevereiro", "março", "abril", "maio", "junho",
+  "julho", "agosto", "setembro", "outubro", "novembro", "dezembro",
+] as const;
+
+export function extractCategory(q: string): Category | undefined {
+  const n = norm(q);
+  return CATEGORY_ALIASES.find(([, re]) => re.test(n))?.[0];
+}
+
+export function extractPeriod(q: string): { year: number; month: number; label: string } | null {
+  const n = norm(q).replace(/\s+/g, " ").trim();
+  const match = n.match(/\b(janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\s+(?:de\s+)?(\d{4})\b/);
+  const monthName = match?.[1];
+  const yearText = match?.[2];
+  if (!monthName || !yearText) return null;
+  const month = MONTHS.findIndex((name) => norm(name) === monthName) + 1;
+  return { year: Number(yearText), month, label: `${MONTHS[month - 1]} de ${yearText}` };
+}
 
 const RULES: Array<[Intent, RegExp]> = [
   ["negativo", /negativ|no vermelho|descoberto|saldo devedor/],
@@ -25,6 +54,7 @@ const RULES: Array<[Intent, RegExp]> = [
 ];
 
 export function detectIntent(q: string): Intent {
+  if (extractCategory(q)) return "gasto_categoria";
   const n = norm(q).replace(/\s+/g, " ").trim();
   for (const [intent, re] of RULES) if (re.test(n)) return intent;
   return "desconhecido";
@@ -41,10 +71,21 @@ export const SUGGESTIONS = [
   "Existe alguma conta com saldo negativo?",
 ];
 
+function emptyPeriod(label: string): ClaraReply {
+  return {
+    text: `Não existem transações demonstrativas para ${label}.`,
+    note: "O período solicitado foi respeitado. Nenhum valor de outro período foi utilizado.",
+  };
+}
+
 export function answer(q: string, now: Date = new Date()): ClaraReply {
-  const p = `Período considerado: ${period(now)} (mês atual).`;
+  const requested = extractPeriod(q);
+  const tx = requested ? getTransactionsForMonth(requested.year, requested.month, now) : getTransactions(now);
+  const noData = requested !== null && tx.length === 0;
+  const p = requested
+    ? `Período considerado: ${period(now)} (${requested.label}).`
+    : `Período considerado: ${period(now)} (mês atual).`;
   const s = summary();
-  const tx = getTransactions(now);
   switch (detectIntent(q)) {
     case "saldo":
       return {
@@ -64,15 +105,30 @@ export function answer(q: string, now: Date = new Date()): ClaraReply {
           rows: getAccounts().map((a) => [a.name, a.subtype, a.type === "credit" ? `Dívida: ${fmt(a.balance)}` : `Saldo: ${fmt(a.balance)}`]),
         },
       };
-    case "gasto_mes": {
-      const m = monthTotals(now);
+    case "gasto_categoria": {
+      if (noData && requested) return emptyPeriod(requested.label);
+      const category = extractCategory(q)!;
+      const filtered = expenses(tx).filter((t) => t.category === category);
+      const total = round(filtered.reduce((sum, t) => sum + t.amount, 0));
       return {
-        text: `Neste mês você gastou ${fmt(m.spent)} (saídas) e recebeu ${fmt(m.income)} (entradas).`,
-        list: [`Saídas: ${fmt(m.spent)} em ${expenses(tx).length} transações`, `Entradas: ${fmt(m.income)}`, `Resultado do mês: ${fmt(m.income - m.spent)}`],
+        text: `Você gastou ${fmt(total)} na categoria ${category}, em ${filtered.length} ${filtered.length === 1 ? "transação" : "transações"}.`,
+        note: p,
+      };
+    }
+    case "gasto_mes": {
+      if (noData && requested) return emptyPeriod(requested.label);
+      const spent = round(expenses(tx).reduce((sum, t) => sum + t.amount, 0));
+      const income = round(-tx.filter((t) => t.amount < 0).reduce((sum, t) => sum + t.amount, 0));
+      return {
+        text: requested
+          ? `Em ${requested.label}, você gastou ${fmt(spent)} (saídas) e recebeu ${fmt(income)} (entradas).`
+          : `Neste mês você gastou ${fmt(spent)} (saídas) e recebeu ${fmt(income)} (entradas).`,
+        list: [`Saídas: ${fmt(spent)} em ${expenses(tx).length} transações`, `Entradas: ${fmt(income)}`, `Resultado do mês: ${fmt(income - spent)}`],
         note: p,
       };
     }
     case "maiores": {
+      if (noData && requested) return emptyPeriod(requested.label);
       const top = [...expenses(tx)].sort((a, b) => b.amount - a.amount).slice(0, 5);
       return {
         text: "Suas 5 maiores despesas do mês:",
@@ -81,6 +137,7 @@ export function answer(q: string, now: Date = new Date()): ClaraReply {
       };
     }
     case "categoria": {
+      if (noData && requested) return emptyPeriod(requested.label);
       const cats = byCategory(now);
       const total = cats.reduce((a, c) => a + c.total, 0);
       return {
@@ -90,6 +147,7 @@ export function answer(q: string, now: Date = new Date()): ClaraReply {
       };
     }
     case "ultimas": {
+      if (noData && requested) return emptyPeriod(requested.label);
       const last = [...tx].sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id, undefined, { numeric: true })).slice(0, 8);
       return {
         text: "Suas últimas 8 transações:",
@@ -101,6 +159,7 @@ export function answer(q: string, now: Date = new Date()): ClaraReply {
       };
     }
     case "padroes": {
+      if (noData && requested) return emptyPeriod(requested.label);
       const cats = byCategory(now).slice(0, 3);
       const total = byCategory(now).reduce((a, c) => a + c.total, 0);
       return {

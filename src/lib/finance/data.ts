@@ -63,6 +63,16 @@ export function getTransactions(now: Date = new Date()): Transaction[] {
     date: iso(new Date(now.getFullYear(), now.getMonth(), Math.min(day, today))),
   }));
 }
+/**
+ * The demo dataset exists only for the current month. Never re-date it into a
+ * requested historical month: an unavailable period must return no rows.
+ * Month is 1-based (January = 1).
+ */
+export function getTransactionsForMonth(year: number, month: number, now: Date = new Date()): Transaction[] {
+  if (year !== now.getFullYear() || month !== now.getMonth() + 1) return [];
+  return getTransactions(now);
+}
+
 export function getAccounts(): Account[] {
   return ACCOUNTS;
 }
