@@ -148,7 +148,7 @@ O desenvolvimento do Conta Clara envolve:
 **Projeto educacional desenvolvido como parte dos estudos práticos na DIO.**
 
 [Repositório no GitHub](https://github.com/getupmarca-wq/conta-clara-finance)udos futuros sobre integração financeira e Model Context Protocol (MCP).
-```
+
 ---
 
 **Projeto educacional desenvolvido como parte dos estudos práticos na DIO.**
