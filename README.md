@@ -1,18 +1,63 @@
-# Conta Clara Finance
+# 💰 Conta Clara Finance
 
-**Assistente financeiro demonstrativo desenvolvido com React, TypeScript e Lovable.**
+### Assistente financeiro demonstrativo com dashboard e chat em português
 
-O Conta Clara é um aplicativo web educacional que simula um ambiente de gerenciamento financeiro. Seu objetivo é permitir consultas sobre saldos, contas, despesas, receitas e padrões de consumo por meio de uma interface de chat em português.
+O **Conta Clara** é um projeto educacional de desenvolvimento web que simula um assistente financeiro capaz de responder perguntas sobre contas, saldos, receitas, despesas e hábitos de consumo.
 
-O projeto foi desenvolvido como parte de um desafio prático da DIO, com foco em desenvolvimento de aplicações, organização de dados e evolução futura para integrações via MCP.
+A aplicação combina um painel financeiro com uma interface conversacional, permitindo consultar informações de maneira simples e organizada.
 
-## 1. Objetivo
+Desenvolvido como parte de um desafio prático da **DIO**, o projeto explora desenvolvimento web, organização de dados, lógica de processamento e conceitos relacionados a integrações financeiras via MCP.
 
-Construir um assistente financeiro capaz de interpretar perguntas em português brasileiro e apresentar respostas baseadas em dados financeiros demonstrativos.
+---
 
-A assistente virtual do aplicativo chama-se **Clara**.
+## 🎯 Objetivo do projeto
 
-## 2. Tecnologias utilizadas
+Desenvolver uma aplicação web que permita ao usuário consultar informações financeiras demonstrativas por meio de uma assistente virtual chamada **Clara**.
+
+O projeto busca demonstrar como dados estruturados, cálculos e regras de processamento podem ser utilizados para construir uma experiência conversacional.
+
+## ✨ Funcionalidades
+
+- Dashboard com indicadores financeiros.
+- Visualização de contas e saldos demonstrativos.
+- Separação entre saldo de depósitos e dívida de cartão de crédito.
+- Consulta de receitas e despesas.
+- Análise de gastos por categoria.
+- Identificação das maiores despesas.
+- Consulta das últimas transações.
+- Reconhecimento de perguntas em português.
+- Interface responsiva para diferentes dispositivos.
+
+## 🧠 Assistente Clara
+
+A Clara utiliza regras determinísticas locais para interpretar perguntas e consultar os dados disponíveis.
+
+Entre as perguntas contempladas estão:
+
+- Qual é meu saldo total?
+- Quais são minhas contas?
+- Quanto gastei neste mês?
+- Quais foram minhas maiores despesas?
+- Quanto gastei por categoria?
+- Quais são minhas últimas transações?
+- Quais são meus principais padrões de gastos?
+- Existe alguma conta com saldo negativo?
+
+Quando não reconhece uma consulta, a assistente orienta o usuário sobre os tipos de perguntas disponíveis.
+
+## 📊 Dados demonstrativos
+
+A aplicação utiliza contas e transações fictícias.
+
+| Indicador | Valor |
+|---|---:|
+| Total em contas de depósito | US$ 16,270.50 |
+| Dívida em cartões | US$ 620.00 |
+| Posição financeira líquida | US$ 15,650.50 |
+
+Os dados são utilizados para demonstrar consultas e cálculos financeiros, não representando informações bancárias reais.
+
+## 🛠️ Tecnologias utilizadas
 
 - React
 - TypeScript
@@ -21,105 +66,39 @@ A assistente virtual do aplicativo chama-se **Clara**.
 - Lovable
 - GitHub
 
-A aplicação foi construída para executar sua lógica no navegador, utilizando dados fictícios locais.
+## 🏗️ Arquitetura
 
-## 3. Arquitetura da versão 1
+A versão atual foi desenvolvida para funcionar diretamente no navegador, utilizando dados locais e processamento determinístico.
 
-A primeira versão utiliza:
+Principais características:
 
-- Dados demonstrativos locais.
-- Processamento determinístico de perguntas.
-- Cálculos realizados no próprio navegador.
-- Uma fonte de dados compartilhada entre o painel financeiro e o chat.
-- Interface responsiva para computadores e dispositivos móveis.
+- Fonte de dados compartilhada entre dashboard e chat.
+- Cálculos realizados localmente.
+- Regras de interpretação de perguntas.
+- Organização dos dados financeiros em uma estrutura própria.
+- Separação entre contas de depósito e dívidas de cartão.
 
-**Limitações da versão 1:**
+## 🔌 MCP e evolução do projeto
 
-- Não possui conexão com contas bancárias reais.
-- Não utiliza backend ou banco de dados externo.
-- Não utiliza serviços externos de inteligência artificial.
-- Ainda não possui integração MCP implementada.
+A versão atual ainda não possui integração MCP implementada.
 
-A arquitetura foi planejada para permitir futuras evoluções e integrações financeiras.
+Como etapa de estudo e evolução, estão previstos experimentos independentes com:
 
-## 4. Painel financeiro
+- **Pluggy MCP:** estudo de documentação e conceitos de integração financeira.
+- **Plaid Sandbox:** experimentação com dados bancários fictícios em ambiente de testes.
 
-O dashboard apresenta três indicadores principais:
+Esses experimentos não devem ser confundidos com funcionalidades já integradas ao aplicativo.
 
-| Indicador | Valor |
-|---|---:|
-| Total em contas de depósito | US$ 16,270.50 |
-| Dívida total em cartões | US$ 620.00 |
-| Posição financeira líquida | US$ 15,650.50 |
+## 🔒 Privacidade e transparência
 
-### Contas demonstrativas
+Este aplicativo é um protótipo educacional.
 
-| Conta | Valor |
-|---|---:|
-| Demo Bank Checking | US$ 3,420.50 |
-| Apex Savings | US$ 12,850.00 |
-| Plaid Credit Demo | US$ 620.00 de dívida |
+- Todos os dados financeiros apresentados são fictícios.
+- Não há conexão com contas bancárias reais.
+- A lógica da assistente é executada localmente.
+- Não são utilizados serviços externos de inteligência artificial na versão atual.
 
-A dívida do cartão é apresentada separadamente dos saldos das contas de depósito.
-
-## 5. Dados e convenções financeiras
-
-O aplicativo utiliza transações fictícias distribuídas entre as seguintes categorias:
-
-- Salário
-- Moradia
-- Supermercado
-- Restaurantes
-- Transporte
-- Assinaturas
-- Farmácia
-
-As datas são organizadas dinamicamente em relação ao mês atual.
-
-A representação dos valores das transações segue a convenção utilizada pela Plaid:
-
-- Valor positivo: saída ou despesa.
-- Valor negativo: entrada ou receita.
-
-Os cálculos do painel e do chat utilizam a mesma base demonstrativa.
-
-## 6. Funcionalidades da assistente Clara
-
-O chat foi projetado para responder às seguintes consultas:
-
-1. Qual é meu saldo total?
-2. Quais são minhas contas?
-3. Quanto gastei neste mês?
-4. Quais foram minhas maiores despesas?
-5. Quanto gastei por categoria?
-6. Quais são minhas últimas transações?
-7. Quais são meus três principais padrões de gastos?
-8. Existe alguma conta com saldo negativo?
-
-O mecanismo de respostas utiliza regras locais para reconhecer intenções e realizar cálculos sobre os dados disponíveis.
-
-Quando uma pergunta não é reconhecida, o aplicativo apresenta uma orientação ao usuário.
-
-## 7. Transparência e privacidade
-
-O aplicativo apresenta os seguintes avisos:
-
-> Este aplicativo é um protótipo educacional. Todos os dados financeiros apresentados são fictícios e não representam contas bancárias reais.
-
-> Motor de cálculo determinístico local. Nenhum dado é enviado para serviços externos de IA.
-
-## 8. Integrações MCP — evolução planejada
-
-A versão 1 não implementa integração MCP.
-
-Como evolução do projeto, estão previstos testes independentes com:
-
-- **Pluggy MCP:** consulta à documentação e compreensão dos conceitos de integração financeira.
-- **Plaid Sandbox:** experimentação com contas, saldos e transações bancárias fictícias.
-
-Esses testes serão documentados separadamente. A realização dos testes não significa que os servidores MCP estejam integrados ao aplicativo.
-
-## 9. Como executar o projeto
+## ▶️ Como executar
 
 ### Pré-requisitos
 
@@ -128,42 +107,40 @@ Esses testes serão documentados separadamente. A realização dos testes não s
 
 ### Instalação
 
-Clone o repositório:
-
 ```bash
 git clone https://github.com/getupmarca-wq/conta-clara-finance.git
-```
-
-Entre na pasta:
-
-```bash
 cd conta-clara-finance
-```
-
-Instale as dependências:
-
-```bash
 npm install
-```
-
-Execute a aplicação:
-
-```bash
 npm run dev
 ```
 
-O Vite apresentará o endereço local para abrir o aplicativo no navegador.
+O Vite disponibilizará um endereço local para acessar a aplicação pelo navegador.
 
-## 10. Desenvolvimento e histórico
+## 📚 Aprendizados
 
-O projeto foi desenvolvido utilizando o Lovable, com sincronização de código e histórico de alterações pelo GitHub.
+O desenvolvimento do Conta Clara envolve:
 
-- Repositório: https://github.com/getupmarca-wq/conta-clara-finance
-- Editor: https://lovable.dev/projects/2f58dde1-3b0d-45ce-a73c-3067f60eef01
+- Construção de interfaces com React e TypeScript.
+- Organização e manipulação de dados.
+- Implementação de cálculos financeiros.
+- Desenvolvimento de lógica determinística.
+- Criação de interfaces conversacionais.
+- Uso do GitHub para versionamento e documentação.
+- Estudo de conceitos relacionados ao Model Context Protocol (MCP).
 
-## 11. Objetivo educacional
+## 🚀 Próximas etapas
 
-O Conta Clara demonstra a aplicação de conceitos de desenvolvimento web, organização de dados, cálculos financeiros, interpretação determinística de perguntas e construção de interfaces conversacionais.
+- Aprimorar a documentação e os testes.
+- Realizar experimentos independentes com Pluggy MCP.
+- Explorar a Plaid Sandbox.
+- Avaliar futuras possibilidades de integração sem comprometer o funcionamento demonstrativo.
 
-O projeto também estabelece uma base para estudos futuros sobre integração financeira e Model Context Protocol (MCP).
+---
+
+**Projeto educacional desenvolvido como parte dos estudos práticos na DIO.**
+
+[Repositório no GitHub](https://github.com/getupmarca-wq/conta-clara-finance)udos futuros sobre integração financeira e Model Context Protocol (MCP).
 ```
+**Fotos de apresentação
+<img width="741" height="551" alt="Captura de tela 2026-11-30 172300" src="https://github.com/user-attachments/assets/8a715547-52a9-4d31-8058-32095331bb82" />
+<img width="721" height="479" alt="Captura de tela 2026-11-30 172340" src="https://github.com/user-attachments/assets/8c2e4553-c0c6-4e0e-94bb-73f34da55bb9" />
