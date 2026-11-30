@@ -147,15 +147,3 @@ O desenvolvimento do Conta Clara envolve:
 
 
 
-## 📸 Demonstração da aplicação
-
-<img width="741" height="551" alt="Captura de tela 2026-11-30 172300" src="https://github.com/user-attachments/assets/8a715547-52a9-4d31-8058-32095331bb82" />
-<img width="721" height="479" alt="Captura de tela 2026-11-30 172340" src="https://github.com/user-attachments/assets/8c2e4553-c0c6-4e0e-94bb-73f34da55bb9" />
-
-### Dashboard financeiro
-
-
-
-### Assistente Clara
-
-
