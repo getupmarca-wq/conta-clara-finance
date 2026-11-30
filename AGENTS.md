@@ -30,3 +30,13 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Finance data lives in src/lib/finance (data/calc/clara); dashboard and chat read only from it so a future MCP/Plaid adapter can swap the source.
+
+- ## Conta Clara — Project-specific rules
+
+- **Version 1 architecture.** Keep the application fully local and browser-based. Do not introduce backend services, external databases, external APIs, paid services, or external AI models.
+- **AI restrictions.** Do not use Lovable AI Gateway, external LLMs, or AI connectors for the Clara chat. All responses must use deterministic local logic.
+- **Financial data.** Keep `src/lib/finance` as the single source of truth for demo accounts, transactions, calculations, and Clara's responses.
+- **Financial conventions.** Preserve the Plaid transaction convention: positive amounts represent expenses/outflows and negative amounts represent income/inflows. Keep credit card debt separate from deposit account balances.
+- **MCP integration.** Do not implement MCP integration in Version 1 without explicit approval. Future Pluggy and Plaid adapters must preserve the existing local data architecture and must not break the demo mode.
+- **Security.** Never commit API keys, secrets, access tokens, passwords, or real financial account information.
+- **Documentation.** Keep README.md and roadmap.md consistent with the actual implemented functionality. Do not claim integrations or features that have not been tested.
