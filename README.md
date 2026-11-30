@@ -137,6 +137,14 @@ O desenvolvimento do Conta Clara envolve:
 
 ---
 
+📸 Demonstração visual
+
+<img width="721" height="479" alt="Captura de tela 2026-11-30 172340" src="https://github.com/user-attachments/assets/dc7fbcbe-293c-434a-8f67-02591b7a4840" />
+<img width="741" height="551" alt="Captura de tela 2026-11-30 172300" src="https://github.com/user-attachments/assets/c6911ef9-e5d9-42ce-9fb1-1534d1e4b3fd" />
+
+
+
+
 **Projeto educacional desenvolvido como parte dos estudos práticos na DIO.**
 
 [Repositório no GitHub](https://github.com/getupmarca-wq/conta-clara-finance)udos futuros sobre integração financeira e Model Context Protocol (MCP).
