@@ -145,7 +145,7 @@ O desenvolvimento do Conta Clara envolve:
 
 **Projeto educacional desenvolvido como parte dos estudos práticos na DIO.**
 
-![Dashboard financeiro do Conta Clara](https://github.com/user-attachments/assets/8a715547-52a9-4d31-8058-32095331bb82)
+
 
 ## 📸 Demonstração da aplicação
 
